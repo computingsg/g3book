@@ -3,6 +3,8 @@ let T = TASKS[0], tries = 0, typed = [], seed = 1, busy = false;
 const tid = t => t.ch + ':' + t.t, code = $('code'), con = $('con');
 const lines = s => s.split('\n').map(x => x.trim().replace(/\s+/g, ' ')).filter((x, i, a) => x || i < a.length - 1).join('\n').replace(/\n+$/, '');
 py.onstate = s => { $('load').textContent = { loading: 'Python is loading (about 13 MB the first time) ...', ready: 'Python is ready.', failed: 'Python could not load. Check the connection, or use another browser.' }[s] || ''; };
+/* a task can come with a flowchart */
+function picture(t) { const p = $('pic'); p.hidden = !t.pic; p.replaceChildren(); if (!t.pic) return; const i = el('img'); i.src = t.pic; i.alt = t.alt; i.style.cssText = 'max-width:100%;background:#fff;border-radius:6px;padding:8px;box-sizing:border-box'; p.append(i); }
 function list() {
   chips('chs', [...new Set(TASKS.map(t => t.ch))].map(n => [n, String(n)]), T.ch, n => start(TASKS.find(t => t.ch === n)));
   const d = store.all('py'); chips('list', TASKS.filter(t => t.ch === T.ch).map(t => [t, t.t]), T, start, t => d[tid(t)]);
@@ -13,7 +15,7 @@ function example(t) {
   return (x.in ? 'Typed: ' + x.in.join(', ') + '\n' : '') + (x.made ? Object.entries(x.made).map(([f, s]) => `File ${f}:\n${s}`).join('') : 'Printed:\n' + x.out);
 }
 function start(t) {
-  T = t; tries = 0; list(); $('title').textContent = t.t; rich($('ask'), t.ask); $('ex').textContent = example(t); code.value = drafts[tid(t)] ?? t.start; con.replaceChildren(); say('msg', null, ''); $('sol').hidden = true; $('inrow').hidden = true;
+  T = t; tries = 0; list(); $('title').textContent = t.t; rich($('ask'), t.ask); picture(t); $('ex').textContent = example(t); code.value = drafts[tid(t)] ?? t.start; con.replaceChildren(); say('msg', null, ''); $('sol').hidden = true; $('inrow').hidden = true;
   $('files').hidden = !t.files; if (t.files) $('files').textContent = Object.entries(t.files).map(([f, s]) => `File ${f}:\n${s}`).join('\n');
   history.replaceState(null, '', '#ch' + t.ch);
 }

@@ -6,7 +6,7 @@ Live site: https://computing.sg/g3book/
 
 - `excel/`: Formula Lab, spreadsheet tasks that check your formulas and test them with other data
 - `python/`: Python Lab, programs to write, run and test in the browser
-- `explore/`, `trace/`, `bugs/`, `order/`, `testing/`: references and lookups, trace tables, bug hunt, lines in order, test data and check digits
+- `explore/`, `trace/`, `bugs/`, `order/`, `testing/`, `flow/`: references and lookups, trace tables, bug hunt, lines in order, test data and check digits, flowcharts
 - `exam/`: a clock for the practice papers
 - `files/`: the spreadsheets, text files and notebooks of the workbook (questions only)
 
