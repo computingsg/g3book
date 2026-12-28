@@ -1,0 +1,5 @@
+Tan Ah Kow,09,Library
+Siva Kumar,10,Office
+Noor Aini,10,Library
+Peter Lim,13,Hall
+Grace Ong,14,Library

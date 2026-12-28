@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test data and check digits | G3 Computing Workbook (Practical)</title>
+<meta name="description" content="Sort test data into normal, boundary and error data, and try to fool a check digit.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&family=Poppins:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="../assets/site.css?v=1">
+</head>
+<body>
+<header><div>
+<p><a href="../" style="color:#fff">G3 Computing Workbook (Practical)</a></p>
+<h1>Test data and check digits</h1>
+<p>Which values find mistakes? And which mistakes does a check digit find?</p>
+<nav aria-label="On this page"><a href="#data">Test data</a><a href="#digit">Check digits</a></nav>
+</div></header>
+<main>
+<section id="data"><h2>What kind of test is it?</h2>
+<div class="panel"><p id="rule" style="margin-top:0"></p><p style="margin:0">Input:</p><pre id="val" style="font-size:20px"></pre>
+<div class="bar" id="kinds" role="group" aria-label="Kind of test"></div><p class="msg" id="cmsg" aria-live="polite"></p>
+<div class="bar"><button id="cnext">Next value</button><span class="ui" id="score"></span></div></div></section>
+<section id="digit"><h2>Fool the check digit</h2>
+<p>Calculate a check digit in two ways. Which mistakes get through?</p>
+<div class="panel"><div class="chips" id="cmode" role="group" aria-label="Method"></div>
+<div class="bar"><label for="num">Number with 4 digits</label><input id="num" value="7304" maxlength="4" inputmode="numeric" autocomplete="off" style="width:90px"></div>
+<pre id="work"></pre><div class="bar"><button id="send">One wrong digit</button><button id="send2">Exchange two neighbours</button><button id="all">Try all mistakes</button></div><p class="msg" id="dmsg" aria-live="polite"></p></div></section>
+</main>
+<footer>© 2026 ComputingSG. A community guide, not official advice. Text: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a>. Code: <a href="https://github.com/computingsg/g3book/blob/main/LICENSE-CODE.txt">MIT</a>.<br>Version 0.88. Your answers are not sent anywhere. Ticks for finished tasks stay in this browser.</footer>
+<script src="../assets/site.js?v=1"></script>
+<script src="testing.js?v=1"></script>
+</body>
+</html>

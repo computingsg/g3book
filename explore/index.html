@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$ signs and lookups | G3 Computing Workbook (Practical)</title>
+<meta name="description" content="See how Excel copies references, and how VLOOKUP searches a table.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&family=Poppins:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="../assets/site.css?v=1">
+</head>
+<body>
+<header><div>
+<p><a href="../" style="color:#fff">G3 Computing Workbook (Practical)</a></p>
+<h1>$ signs and lookups</h1>
+<p>Watch what Excel does when you copy a formula, and when it searches a table.</p>
+<nav aria-label="On this page"><a href="#copy">Copy a reference</a><a href="#lookup">Follow a lookup</a></nav>
+</div></header>
+<main>
+<section id="copy"><h2>Copy a reference</h2>
+<p>The formula is in <code>D4</code>. Choose a kind of reference, and copy the formula with the arrows. Yellow is the cell that it reads.</p>
+<div class="panel"><div class="chips" id="rtype" role="group" aria-label="Kind of reference"></div>
+<div class="scroll"><table class="xl" id="rgrid"></table></div>
+<p class="msg" id="rmsg" aria-live="polite"></p>
+<div class="bar"><button id="left">◀ Left</button><button id="up">▲ Up</button><button id="down">▼ Down</button><button id="right">▶ Right</button><button id="home">Back to D4</button></div></div>
+<h3>Predict</h3>
+<div class="panel"><p id="qask" style="margin-top:0"></p><div class="bar" id="qopt" role="group" aria-label="Answers"></div><p class="msg" id="qmsg" aria-live="polite"></p><div class="bar"><button id="qnext">Next question</button></div></div></section>
+<section id="lookup"><h2>Follow a lookup</h2>
+<p>Type a number of points. Compare an exact and an approximate match, step by step. Then try a table that is not sorted.</p>
+<div class="panel"><div class="bar"><label for="lx">Points</label><input id="lx" type="number" value="260" style="width:110px"></div>
+<div class="chips" id="lmode" role="group" aria-label="Kind of match"></div><div class="chips" id="ltab" role="group" aria-label="Table"></div>
+<pre id="lform"></pre><div class="scroll"><table class="xl" id="lgrid"></table></div>
+<p class="msg" id="lmsg" aria-live="polite"></p><div class="bar"><button class="main" id="lstep">Next step</button><button id="lagain">Begin again</button></div></div>
+<p>With a sorted table, Excel uses a faster search for the approximate match, but the result is the same. With a table that is not sorted, Excel can also show a different wrong result.</p></section>
+</main>
+<footer>© 2026 ComputingSG. A community guide, not official advice. Text: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a>. Code: <a href="https://github.com/computingsg/g3book/blob/main/LICENSE-CODE.txt">MIT</a>.<br>Version 0.88. Your answers are not sent anywhere. Ticks for finished tasks stay in this browser.</footer>
+<script src="../assets/site.js?v=1"></script>
+<script src="../assets/formula.js?v=1"></script>
+<script src="explore.js?v=1"></script>
+</body>
+</html>
