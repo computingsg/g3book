@@ -1,4 +1,4 @@
-/* Formula Lab: shows a task, copies the student's formula like Excel, and compares it with a correct one on two sets of data */
+/* Spreadsheet Lab: shows a task, copies the student's formula like Excel, and compares it with a correct one on two sets of data */
 const F = Formula;
 const split = a => { const m = a.match(/^([A-Z]+)(\d+)$/); return [F.colNo(m[1]), +m[2]]; };
 const area = (a, b = a) => { const [c1, r1] = split(a), [c2, r2] = split(b), o = []; for (let r = r1; r <= r2; r++) for (let c = c1; c <= c2; c++) o.push([c, r, F.colName(c) + r]); return o; };

@@ -4,7 +4,7 @@ Web activities and practice files for the workbook, by ComputingSG. A community 
 
 Live site: https://computing.sg/g3book/
 
-- `excel/`: Formula Lab, spreadsheet tasks that check your formulas and test them with other data
+- `excel/`: Spreadsheet Lab, spreadsheet tasks that check your formulas and test them with other data
 - `python/`: Python Lab, programs to write, run and test in the browser
 - `explore/`, `trace/`, `bugs/`, `order/`, `testing/`, `flow/`: references and lookups, trace tables, bug hunt, lines in order, test data and check digits, flowcharts
 - `exam/`: a clock for the practice papers

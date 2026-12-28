@@ -1,4 +1,4 @@
-/* Formula Lab tasks. These are not the questions of the workbook.
+/* Spreadsheet Lab tasks. These are not the questions of the workbook.
    g: cells (rows of text, as typed); head: heading rows; at/to: first and last cell of the answer; f: one correct formula;
    change: other data used to test the formula; kind cf = conditional formatting rule, gs = Goal Seek */
 const TASKS = [
