@@ -1,6 +1,9 @@
 /* every program and every correction was run in Python */
 const BUGS = [
  {
+  "also": {
+   "2": "cost = int(tickets) * 4"
+  },
   "t": "Ticket total",
   "ch": 9,
   "ask": "Read a number of tickets and print the cost at $4 each.",
@@ -24,6 +27,7 @@ const BUGS = [
   "why": "input gives text. \"3\" * 4 repeats it: 3333."
  },
  {
+  "also": {},
   "t": "Typing test",
   "ch": 10,
   "ask": "Print Pass for 40 words a minute or more, and Fail for less.",
@@ -49,6 +53,7 @@ const BUGS = [
   "why": "Test the limit itself: exactly 40 must pass."
  },
  {
+  "also": {},
   "t": "Table of three",
   "ch": 11,
   "ask": "Print 3, 6, 9, 12 and 15.",
@@ -69,6 +74,7 @@ const BUGS = [
   "why": "range stops before its second value."
  },
  {
+  "also": {},
   "t": "Password",
   "ch": 11,
   "ask": "Ask again until the user types orchid.",
@@ -95,6 +101,7 @@ const BUGS = [
   "why": "A colon ends every line with while, for, if, else and def."
  },
  {
+  "also": {},
   "t": "Last letter",
   "ch": 12,
   "ask": "Print the last letter of a word.",
@@ -117,6 +124,9 @@ const BUGS = [
   "why": "Positions begin at 0, so the last one is the length minus 1."
  },
  {
+  "also": {
+   "3": "print(word.upper())"
+  },
   "t": "Capital letters",
   "ch": 12,
   "ask": "Print the word in capital letters.",
@@ -140,6 +150,7 @@ const BUGS = [
   "why": "The method makes a new string. Store it."
  },
  {
+  "also": {},
   "t": "Count the hot days",
   "ch": 13,
   "ask": "Print how many temperatures are above 33.",
@@ -164,6 +175,7 @@ const BUGS = [
   "why": "The variable must grow, not begin again."
  },
  {
+  "also": {},
   "t": "Look up a price",
   "ch": 14,
   "ask": "Print the price of the item, or Not sold.",
@@ -190,6 +202,7 @@ const BUGS = [
   "why": "With quotation marks, Python looks for the key \"item\". Use the variable."
  },
  {
+  "also": {},
   "t": "Total of a list",
   "ch": 15,
   "ask": "The function returns the total of the list.",
@@ -215,6 +228,7 @@ const BUGS = [
   "why": "return ends the function at once. It must come after the loop."
  },
  {
+  "also": {},
   "t": "One name on each line",
   "ch": 16,
   "ask": "Build the text for a file, with one name on each line.",
@@ -238,6 +252,7 @@ const BUGS = [
   "why": "Neither write nor + begins a new line. You must add \\n."
  },
  {
+  "also": {},
   "t": "Valid mark",
   "ch": 17,
   "ask": "Ask again while the mark is not from 0 to 50.",
@@ -264,6 +279,7 @@ const BUGS = [
   "why": "No number is below 0 and above 50 at the same time, so the loop never runs."
  },
  {
+  "also": {},
   "t": "Average time",
   "ch": 19,
   "ask": "Print the average of the times.",

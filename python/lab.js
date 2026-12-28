@@ -44,8 +44,17 @@ async function test(t, src, x) {
   const same = lines(r.printed).toLowerCase().replace(/[^a-z0-9.\-]/g, '') === lines(x.out).toLowerCase().replace(/[^a-z0-9.\-]/g, '');
   return `${when} prints \`${r.printed.trimEnd().replace(/\n/g, ' ⏎ ') || '(nothing)'}\`, but it should print \`${x.out.replace(/\n/g, ' ⏎ ')}\`.${same ? ' The value is right. Copy the spelling, the spaces and the capital letters of the example.' : ''}`;
 }
+/* a task can ask for your own loop, or for one function that uses the other */
+const plain = s => s.replace(/("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|#.*/g, (m, a) => a ? '""' : '');
+function rules(t, src) {
+  const s = plain(src), b = (t.ban || []).find(w => new RegExp('\\b' + w + '\\s*\\(').test(s));
+  if (b) return `This task asks for your own loop, so do not use \`${b}\`.`;
+  if (t.twice && (s.match(new RegExp('\\b' + t.twice + '\\s*\\(', 'g')) || []).length < 2) return `Define \`${t.twice}\`, and call it in the other function.`;
+  return null;
+}
 async function check() {
   if (busy) return; if (!code.value.trim()) return no('Write a program first.');
+  const broken = rules(T, code.value); if (broken) return no(broken);
   busy = true; $('check').disabled = true; $('inrow').hidden = true; con.replaceChildren(); say('msg', null, py.state === 'ready' ? 'Testing ...' : 'Python is loading. The tests begin in a moment.');
   const t = T, src = code.value; let bad = null; for (const x of t.tests) { bad = await test(t, src, x); if (bad) break; }
   busy = false; $('check').disabled = false; if (t !== T) return;

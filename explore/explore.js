@@ -32,12 +32,14 @@ function steps() {
   o.push([best, best < 0 ? 'Even the first limit is too large. Excel shows #N/A.' : `The answer is "${t[best][1]}".` + (L.tab === 'mixed' ? ' But the table is not sorted, so do not trust it.' : ''), best < 0 ? '#N/A' : t[best][1]]); return o;
 }
 function look() {
+  const none = L.x === null; $('lstep').disabled = $('lagain').disabled = none;
   chips('lmode', [[true, 'FALSE: exact match'], [false, 'TRUE: approximate match']], L.exact, v => { L.exact = v; L.n = -1; look(); });
   chips('ltab', [['sorted', 'Sorted table'], ['mixed', 'Not sorted']], L.tab, v => { L.tab = v; L.n = -1; look(); });
-  const s = steps(), now = L.n >= 0 ? s[L.n] : null, tb = $('lgrid'); const h = el('tr', 'h'); h.append(el('th', '', 1), el('td', '', 'Points from'), el('td', '', 'Level')); const c = el('tr'); c.append(el('th'), el('th', '', 'A'), el('th', '', 'B')); tb.replaceChildren(c, h);
+  const s = none ? [] : steps(), now = L.n >= 0 ? s[L.n] : null, tb = $('lgrid'); const h = el('tr', 'h'); h.append(el('th', '', 1), el('td', '', 'Points from'), el('td', '', 'Level')); const c = el('tr'); c.append(el('th'), el('th', '', 'A'), el('th', '', 'B')); tb.replaceChildren(c, h);
   TAB[L.tab].forEach(([a, b], i) => { const tr = el('tr'), x = el('td', 'r', a), y = el('td', '', b); if (now && now[0] === i) { x.classList.add('hit'); if (now[2]) y.classList.add('hit'); } tr.append(el('th', '', i + 2), x, y); tb.append(tr); });
+  if (none) { $('lform').textContent = 'Type a number of points first.'; say('lmsg', null, ''); return; }
   $('lform').textContent = `=VLOOKUP(${L.x},A2:B6,2,${L.exact ? 'FALSE' : 'TRUE'})`; say('lmsg', null, now ? now[1] : 'Press Next step to follow the search.'); $('lstep').disabled = L.n >= s.length - 1;
 }
 $('lstep').onclick = () => { L.n++; look(); }; $('lagain').onclick = () => { L.n = -1; look(); };
-$('lx').oninput = () => { const v = Number($('lx').value); if ($('lx').value !== '' && Number.isFinite(v)) { L.x = v; L.n = -1; look(); } };
+$('lx').oninput = () => { const v = Number($('lx').value); L.x = $('lx').value !== '' && Number.isFinite(v) ? v : null; L.n = -1; look(); };
 refs(); quiz(); look();

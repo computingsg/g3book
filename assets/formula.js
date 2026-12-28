@@ -101,7 +101,8 @@ function compare(a, b) {
   if (typeof a === 'number') { a = +a.toPrecision(15); b = +b.toPrecision(15); }
   return a < b ? -1 : a > b ? 1 : 0;
 }
-const wild = p => new RegExp('^' + p.replace(/~([*?~])|([*?])|([.+^${}()|[\]\\])/g, (m, a, b, c) => a ? '\\' + a : b ? (b === '*' ? '[\\s\\S]*' : '[\\s\\S]') : '\\' + c) + '$', 'i');
+/* ? is one character, * any number, and ~ makes the next sign an ordinary one; SEARCH looks anywhere in the text */
+const wild = (p, whole = true) => new RegExp((whole ? '^' : '') + p.replace(/~([*?~])|([*?])|([.+^${}()|[\]\\])/g, (m, a, b, c) => a ? '\\' + a : b ? (b === '*' ? '[\\s\\S]*' : '[\\s\\S]') : '\\' + c) + (whole ? '$' : ''), 'i');
 function criterion(c) {
   if (isE(c)) return () => false;
   if (typeof c !== 'string') return v => v !== null && rank(v) === rank(c === null ? 0 : c) && compare(v, c === null ? 0 : c) === 0;
@@ -129,7 +130,7 @@ const N = f => (...a) => { const v = a.map(x => num(one(x))), e = v.find(isE); r
 const sorted = n => [...n].sort((a, b) => a - b);
 const logic = f => (...a) => { const o = []; for (const x of a) for (const v of x instanceof Area ? x.all().filter(v => v !== null && typeof v !== 'string') : [x]) { const b = bool(v); if (isE(b)) return b; o.push(b); } return o.length ? f(o) : VAL; };
 const cut = f => (a, ...n) => { const s = text(one(a)), v = n.map(x => num(one(x))), e = [s, ...v].find(isE); return e || f(s, ...v.map(Math.trunc)); };
-const find = (cs, wildcards) => (a, b, n = 1) => { let s = text(one(a)), t = text(one(b)); n = num(one(n)); const e = [s, t, n].find(isE); if (e) return e; if (n < 1 || n > t.length + 1) return VAL; if (!cs) { s = s.toLowerCase(); t = t.toLowerCase(); } const i = t.indexOf(s, n - 1); return i < 0 ? VAL : i + 1; };
+const find = (cs, wildcards) => (a, b, n = 1) => { let s = text(one(a)), t = text(one(b)); n = num(one(n)); const e = [s, t, n].find(isE); if (e) return e; if (n < 1 || n > t.length + 1) return VAL; if (!cs) { s = s.toLowerCase(); t = t.toLowerCase(); } if (wildcards && /[*?~]/.test(s)) { const m = t.slice(n - 1).search(wild(s, false)); return m < 0 ? VAL : m + n; } const i = t.indexOf(s, n - 1); return i < 0 ? VAL : i + 1; };
 /* position in a list; type 0 exact, 1 largest that is not larger, -1 smallest that is not smaller */
 function position(x, list, type) {
   if (isE(x)) return x; if (x === null) x = 0;
@@ -170,7 +171,7 @@ const FN = {
   AND: [1, 255, logic(b => b.every(x => x))], OR: [1, 255, logic(b => b.some(x => x))], NOT: [1, 1, a => { const b = bool(one(a)); return isE(b) ? b : !b; }],
   LEFT: [1, 2, cut((s, n = 1) => n < 0 ? VAL : s.slice(0, n))], RIGHT: [1, 2, cut((s, n = 1) => n < 0 ? VAL : n === 0 ? '' : s.slice(-n))],
   MID: [3, 3, cut((s, a, n) => a < 1 || n < 0 ? VAL : s.slice(a - 1, a - 1 + n))], LEN: [1, 1, cut(s => s.length)],
-  FIND: [2, 3, find(true)], SEARCH: [2, 3, find(false)],
+  FIND: [2, 3, find(true)], SEARCH: [2, 3, find(false, true)],
   CONCAT: [1, 255, (...a) => { let o = ''; for (const x of a) for (const v of x instanceof Area ? x.all() : [x]) { const t = text(v); if (isE(t)) return t; o += t; } return o; }],
   TODAY: [0, 0, () => Math.floor(now())], NOW: [0, 0, now], DAYS: [2, 2, N((b, a) => Math.floor(b) - Math.floor(a))],
   VLOOKUP: [3, 4, lookup(true)], HLOOKUP: [3, 4, lookup(false)],
